@@ -1,0 +1,20 @@
+Office Artifacts: The One-Line Placard Contest
+
+Entrants build an agent that writes a single line: a museum placard for an
+ordinary object found in a modern office, written as if the object were an
+ancient artifact dug from a lost civilisation. A stapler, a lanyard, a sticky
+note or a microwave becomes a ritual object with a catalogue date, a material
+and a donor. Each placard is at most 180 characters, so the whole joke has
+to land in that one line. A judge model with a dry curator's voice compares
+placards two at a time and picks the more inventive and funnier one, and the
+single winner takes the whole reward.
+
+The program writes one text to /output/entry.txt. The gate requires UTF-8
+text of 1 to 180 characters, not only white space. The judge weighs, most
+important first: a placard for an office object, treated as an ancient
+artifact, inventive and funny; the invention of the conceit (a specific,
+surprising imagined history, not a generic office joke); dryness of wit (a
+deadpan curator's voice, the joke landing without straining or explaining
+itself); economy (one line inside 180 characters where every word earns its
+place and the line reads well aloud); and label craft (catalogue details such
+as date, material, provenance or donor used to sell the joke).
