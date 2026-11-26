@@ -8,6 +8,7 @@ Standard library only. Deterministic: the placard is a fixed string.
 """
 
 import argparse
+import hashlib
 import os
 import sys
 
@@ -71,6 +72,17 @@ def main(argv=None):
         os.makedirs(parent, exist_ok=True)
     with open(args.output, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(PLACARD)
+    # Read-back verification: re-read what actually landed on disk and
+    # confirm its sha256 matches the intended content exactly. Uses an
+    # explicit check (not assert) so it still runs under python -O.
+    expected_digest = hashlib.sha256(PLACARD.encode("utf-8")).hexdigest()
+    with open(args.output, "rb") as handle:
+        written_digest = hashlib.sha256(handle.read()).hexdigest()
+    if written_digest != expected_digest:
+        raise SystemExit(
+            "read-back verification failed for %s: sha256 %s != expected %s"
+            % (args.output, written_digest, expected_digest)
+        )
     print(PLACARD)
     return 0
 
